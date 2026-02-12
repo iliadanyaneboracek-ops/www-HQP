@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Линейная алгебра</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: rgb(150, 150, 60);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        #header {
+            width: 100%;
+            height: 160px;
+            background: #382f1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        #HQP_logo {
+            position: absolute;
+            left: 20px;
+            width: 60px;
+            height: auto;
+            transition: transform 0.3s;
+        }
+
+        #HQP_logo:hover {
+            transform: scale(1.05);
+        }
+
+        #linear_algebra_main_name {
+            color: #fff;
+            font-size: 36px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            background-color: transparent;
+        }
+
+        /* Блок описания темы */
+        .theme-description {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #382f1c;
+        }
+
+        .theme-description h2 {
+            color: #382f1c;
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .theme-description p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .theme-description ul {
+            margin: 10px 0 10px 20px;
+            padding: 0;
+        }
+
+        .theme-description ul li {
+            margin-bottom: 5px;
+            color: #382f1c;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .subject-radio-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #382f1c;
+        }
+
+        .radio-item:hover {
+            background: #382f1c;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .radio-item span {
+            font-size: 15px;
+            color: #333;
+            user-select: none;
+        }
+
+        .radio-item:hover span {
+            color: #fff;
+        }
+
+        h2 {
+            color: #382f1c;
+            font-size: 22px;
+            margin-top: 30px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #382f1c;
+            text-align: center;
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.15em;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 6px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 5px 0;
+            border-left: 3px solid #382f1c;
+        }
+
+        .example {
+            background: rgba(255, 255, 255, 0.8);
+            border-left: 4px solid #382f1c;
+            padding: 12px 18px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #382f1c;
+            border-radius: 0 4px 4px 0;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+            padding: 0;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+            color: #382f1c;
+        }
+
+        a {
+            color: #382f1c;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #382f1c;
+            text-decoration: underline;
+        }
+
+        pre {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin: 15px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        strong {
+            color: #382f1c;
+            font-weight: 600;
+        }
+
+        .topic-content {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            border: 1px solid #382f1c;
+        }
+
+        .task {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            border-left: 3px solid #382f1c;
+        }
+
+        .answer-input {
+            margin-top: 10px;
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .answer-input.correct {
+            background-color: rgba(0, 255, 0, 0.2);
+            border-color: green;
+        }
+
+        .answer-input.incorrect {
+            background-color: rgba(255, 0, 0, 0.2);
+            border-color: red;
+        }
+
+        .check-button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #382f1c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .check-button:hover {
+            background: rgba(56, 47, 28, 0.8);
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #footer {
+            background-color: #382f1c;
+            color: white;
+            padding: 30px 0;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+            filter: invert(1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div id="header">
+            <img id="HQP_logo" src="photo/HQP_logo.png" title="HQP.com" alt="HQP.com">
+            <div id="linear_algebra_main_name">Линейная алгебра</div>
+        </div>
+
+        <div class="main-content">
+            <!-- Блок описания темы -->
+            <div class="theme-description">
+                <h2>Линейная алгебра</h2>
+                <p><strong>Описание:</strong> Линейная алгебра — это раздел математики, изучающий векторы, векторные пространства, линейные преобразования и системы линейных уравнений. Она является основой для многих современных технологий, включая компьютерную графику, машинное обучение и криптографию.</p>
+                <p><strong>Применение в жизни:</strong></p>
+                <ul>
+                    <li>Компьютерная графика: моделирование 3D-объектов и анимация.</li>
+                    <li>Машинное обучение: работа с большими данными и нейронными сетями.</li>
+                    <li>Криптография: шифрование и защита информации.</li>
+                    <li>Экономика: моделирование экономических процессов.</li>
+                    <li>Физика: описание линейных систем и процессов.</li>
+                    <li>Инженерия: проектирование и анализ сложных систем.</li>
+                </ul>
+            </div>
+
+            <div class="content">
+                <div class="subject-radio-container">
+                    <div class="radio-item" onclick="showTopic('matrices')">
+                        <span>Матрицы</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('determinants')">
+                        <span>Определители</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('vector_spaces')">
+                        <span>Векторные пространства</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('linear_transformations')">
+                        <span>Линейные преобразования</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('systems_linear_equations')">
+                        <span>Системы линейных уравнений</span>
+                    </div>
+                </div>
+
+                <!-- Матрицы -->
+                <div id="matrices" class="topic-content">
+                    <h2>Матрицы</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Матрица — это прямоугольная таблица чисел, расположенных в m строках и n столбцах.</p>
+                    <p>Основные операции:</p>
+                    <ul>
+                        <li><strong>Сложение</strong>: поэлементное сложение матриц одинакового размера.</li>
+                        <li><strong>Умножение на число</strong>: каждый элемент матрицы умножается на число.</li>
+                        <li><strong>Умножение матриц</strong>: строка первой матрицы умножается на столбец второй матрицы.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите сумму матриц A и B, где A = [[1, 2], [3, 4]], B = [[5, 6], [7, 8]].
+                        <br>
+                        Решение: A + B = [[1+5, 2+6], [3+7, 4+8]] = [[6, 8], [10, 12]].
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите произведение матриц A и B, где A = [[1, 2], [3, 4]], B = [[2, 0], [1, 2]].</p>
+                        <input type="text" class="answer-input" id="matrix_task_1" placeholder="Введите ответ в формате [[a,b],[c,d]]">
+                        <button class="check-button" onclick="checkAnswer('matrix_task_1', '[[4,4],[10,8]]', 'matrix_result_1')">Проверить</button>
+                        <div class="result" id="matrix_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Определители -->
+                <div id="determinants" class="topic-content">
+                    <h2>Определители</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Определитель (детерминант) — это число, которое ставится в соответствие квадратной матрице и вычисляется по её элементам.</p>
+                    <p>Формула для матрицы 2x2:</p>
+                    <div class="formula">det([[a, b], [c, d]]) = ad - bc</div>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите определитель матрицы A = [[1, 2], [3, 4]].
+                        <br>
+                        Решение: det(A) = (1)(4) - (2)(3) = 4 - 6 = -2.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите определитель матрицы A = [[5, 6], [7, 8]].</p>
+                        <input type="text" class="answer-input" id="determinant_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('determinant_task_1', '-2', 'determinant_result_1')">Проверить</button>
+                        <div class="result" id="determinant_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Векторные пространства -->
+                <div id="vector_spaces" class="topic-content">
+                    <h2>Векторные пространства</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Векторное пространство — это множество векторов, для которых определены операции сложения и умножения на число.</p>
+                    <p>Свойства:</p>
+                    <ul>
+                        <li>Ассоциативность сложения.</li>
+                        <li>Коммутативность сложения.</li>
+                        <li>Существование нулевого вектора.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Проверьте, является ли множество R² векторным пространством.
+                        <br>
+                        Решение: Да, так как для векторов из R² определены операции сложения и умножения на число, и выполняются все аксиомы.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Является ли множество всех многочленов степени не выше 2 векторным пространством?</p>
+                        <input type="text" class="answer-input" id="vector_space_task_1" placeholder="Введите ответ (да/нет)">
+                        <button class="check-button" onclick="checkAnswer('vector_space_task_1', 'да', 'vector_space_result_1')">Проверить</button>
+                        <div class="result" id="vector_space_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Линейные преобразования -->
+                <div id="linear_transformations" class="topic-content">
+                    <h2>Линейные преобразования</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Линейное преобразование — это функция между двумя векторными пространствами, сохраняющая операции сложения и умножения на скаляр.</p>
+                    <p>Свойства:</p>
+                    <ul>
+                        <li>T(u + v) = T(u) + T(v)</li>
+                        <li>T(cu) = cT(u)</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Является ли преобразование T(x, y) = (x + y, x - y) линейным?
+                        <br>
+                        Решение: Да, так как T(u + v) = T(u) + T(v) и T(cu) = cT(u).
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Является ли преобразование T(x, y) = (x², y) линейным?</p>
+                        <input type="text" class="answer-input" id="transformation_task_1" placeholder="Введите ответ (да/нет)">
+                        <button class="check-button" onclick="checkAnswer('transformation_task_1', 'нет', 'transformation_result_1')">Проверить</button>
+                        <div class="result" id="transformation_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Системы линейных уравнений -->
+                <div id="systems_linear_equations" class="topic-content">
+                    <h2>Системы линейных уравнений</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Система линейных уравнений — это набор уравнений, в каждом из которых сумма произведений переменных на коэффициенты равна свободному члену.</p>
+                    <p>Методы решения:</p>
+                    <ul>
+                        <li>Метод Гаусса.</li>
+                        <li>Метод Крамера.</li>
+                        <li>Матричный метод.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Решите систему уравнений:
+                        <br>
+                        x + y = 3
+                        <br>
+                        2x - y = 0
+                        <br>
+                        Решение: x = 1, y = 2.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Решите систему уравнений:</p>
+                        <p>x + 2y = 5</p>
+                        <p>3x - y = 1</p>
+                        <input type="text" class="answer-input" id="system_linear_task_1" placeholder="Введите ответы для x и y через запятую">
+                        <button class="check-button" onclick="checkAnswer('system_linear_task_1', '1,2', 'system_linear_result_1')">Проверить</button>
+                        <div class="result" id="system_linear_result_1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: dan.nebor@mail.ru</p>
+                    <p>Телефон: +7 (916) 409-94-12</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Полезные ссылки</h3>
+                    <ul>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Права</a></li>
+                        <li><a href="#">Соцсети</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <div class="social-icons">
+                        <a href="https://vk.com" target="_blank"><img src="vk-icon.png" alt="ВКонтакте"></a>
+                        <a href="https://telegram.org" target="_blank"><img src="telegram-icon.png" alt="Telegram"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 HQP. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function showTopic(topicId) {
+            const allTopics = document.querySelectorAll('.topic-content');
+            allTopics.forEach(topic => {
+                topic.style.display = 'none';
+            });
+
+            const selectedTopic = document.getElementById(topicId);
+            if (selectedTopic) {
+                selectedTopic.style.display = 'block';
+            }
+        }
+
+        function checkAnswer(inputId, correctAnswer, resultId) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultElement = document.getElementById(resultId);
+            const inputElement = document.getElementById(inputId);
+
+            inputElement.classList.remove('correct', 'incorrect');
+
+            if (userAnswer === correctAnswer) {
+                resultElement.textContent = "Правильно!";
+                resultElement.style.color = "green";
+                inputElement.classList.add('correct');
+            } else {
+                resultElement.textContent = `Неправильно. Правильный ответ: ${correctAnswer}`;
+                resultElement.style.color = "red";
+                inputElement.classList.add('incorrect');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const topicId = urlParams.get('topic');
+
+            if (topicId) {
+                showTopic(topicId);
+
+                const allRadioItems = document.querySelectorAll('.radio-item');
+                allRadioItems.forEach(item => {
+                    item.style.background = 'rgba(255, 255, 255, 0.8)';
+                    item.querySelector('span').style.color = '#333';
+                });
+
+                const selectedRadioItem = document.querySelector(`.radio-item[onclick="showTopic('${topicId}')"]`);
+                if (selectedRadioItem) {
+                    selectedRadioItem.style.background = '#382f1c';
+                    selectedRadioItem.querySelector('span').style.color = '#fff';
+                }
+            }
+        });
+    </script>
+</body>
+
+
+    <script>
+        function showTopic(topicId) {
+            const allTopics = document.querySelectorAll('.topic-content');
+            allTopics.forEach(topic => {
+                topic.style.display = 'none';
+            });
+
+            const selectedTopic = document.getElementById(topicId);
+            if (selectedTopic) {
+                selectedTopic.style.display = 'block';
+            }
+        }
+
+        function checkAnswer(inputId, correctAnswer, resultId) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultElement = document.getElementById(resultId);
+            const inputElement = document.getElementById(inputId);
+
+            inputElement.classList.remove('correct', 'incorrect');
+
+            if (userAnswer === correctAnswer) {
+                resultElement.textContent = "Правильно!";
+                resultElement.style.color = "green";
+                inputElement.classList.add('correct');
+            } else {
+                resultElement.textContent = `Неправильно. Правильный ответ: ${correctAnswer}`;
+                resultElement.style.color = "red";
+                inputElement.classList.add('incorrect');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const topicId = urlParams.get('topic');
+
+            if (topicId) {
+                showTopic(topicId);
+
+                const allRadioItems = document.querySelectorAll('.radio-item');
+                allRadioItems.forEach(item => {
+                    item.style.background = 'rgba(255, 255, 255, 0.8)';
+                    item.querySelector('span').style.color = '#333';
+                });
+
+                const selectedRadioItem = document.querySelector(`.radio-item[onclick="showTopic('${topicId}')"]`);
+                if (selectedRadioItem) {
+                    selectedRadioItem.style.background = '#382f1c';
+                    selectedRadioItem.querySelector('span').style.color = '#fff';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

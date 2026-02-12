@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Неборачек Илья">
+    <meta name="description" content="Главная страница">
+    <meta name="keywords" content="Подготовка математики">
+    <title>HQP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #2c2c2c;
+            color: white;
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        #header {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, #382f1c, #5a4a2b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        #HQP_logo {
+            width: 70px;
+            height: auto;
+            margin-right: 20px;
+            transition: transform 0.3s;
+        }
+
+        #HQP_logo:hover {
+            transform: scale(1.1);
+        }
+
+        #main_name {
+            color: #f0e6d2;
+            font-size: 56px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+        }
+
+        #Owners {
+            position: absolute;
+            right: 30px;
+            color: #f0e6d2;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        #Owners:hover {
+            color: #ffd700;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .search-input-wrapper {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 12px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        #search-input {
+            border: none;
+            outline: none;
+            background: transparent;
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            color: white;
+        }
+
+        #search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        #search-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        #search-button img {
+            width: 24px;
+            height: 24px;
+            filter: invert(1);
+        }
+
+        .suggestions-container {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(40, 40, 40, 0.95);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .suggestions-container div {
+            padding: 12px 20px;
+            cursor: pointer;
+            color: white;
+            transition: background 0.2s;
+        }
+
+        .suggestions-container div:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .subject-checkboxes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .checkbox-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s;
+    cursor: pointer;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    text-decoration: none; /* Убирает подчёркивание */
+    color: white; /* Цвет текста */
+}
+
+.subject-link {
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    text-decoration: none; /* Убирает подчёркивание */
+}
+
+
+        .figure_photo {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .checkbox-item:hover .figure_photo {
+            transform: scale(1.02);
+        }
+
+        #footer {
+            background: linear-gradient(135deg, #1a1a1a, #382f1c);
+            color: white;
+            padding: 40px 0 20px;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            color: #ffd700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #ffd700;
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2);
+        }
+
+        .social-icons img {
+            width: 32px;
+            height: 32px;
+            filter: invert(1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div id="header">
+            <img id="HQP_logo" src="photo/HQP_logo.png" title="HQP.com" alt="HQP.com">
+            <h1 id="main_name">HQP</h1>
+        </div>
+
+        <div id="main">
+            <!-- Поиск -->
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <input type="text" id="search-input" placeholder="Поиск по темам...">
+                    <button id="search-button">
+                        <img src="photo/search-icon_1.png" alt="Поиск">
+                    </button>
+                </div>
+                <div id="search-suggestions" class="suggestions-container"></div>
+            </div>
+
+            <!-- Темы -->
+            <div class="subject-checkboxes">
+                <a href="geometry.html" class="checkbox-item">
+                    <span class="subject-link">Геометрия</span>
+                    <img src="photo/Geometry.jpg" alt="Геометрия" class="figure_photo">
+                </a>
+
+                <a href="algebra.html" class="checkbox-item">
+                    <span class="subject-link">Алгебра</span>
+                    <img src="photo/Algebra.jpg" alt="Алгебра" class="figure_photo">
+                </a>
+
+                <a href="arithmetic.html" class="checkbox-item">
+                    <span class="subject-link">Арифметика</span>
+                    <img src="photo/Arithmetic.jpg" alt="Арифметика" class="figure_photo">
+                </a>
+
+                <a href="trigonom.html" class="checkbox-item">
+                    <span class="subject-link">Тригонометрия</span>
+                    <img src="photo/Trigonom.jpg" alt="Тригонометрия" class="figure_photo">
+                </a>
+
+                <a href="ptot.html" class="checkbox-item">
+                    <span class="subject-link">Вероятность и статистика</span>
+                    <img src="photo/PtoT.jpg" alt="Вероятность и статистика" class="figure_photo">
+                </a>
+
+                <a href="discrete_math.html" class="checkbox-item">
+                    <span class="subject-link">Дискретная математика</span>
+                    <img src="photo/Discrete_math.jpg" alt="Дискретная математика" class="figure_photo">
+                </a>
+
+                <a href="lin_algebra.html" class="checkbox-item">
+                    <span class="subject-link">Линейная алгебра</span>
+                    <img src="photo/Lin_algebra.png" alt="Линейная алгебра" class="figure_photo">
+                </a>
+
+                <a href="math_analysis.html" class="checkbox-item">
+                    <span class="subject-link">Математический анализ</span>
+                    <img src="photo/Math_analysis.jpg" alt="Математический анализ" class="figure_photo">
+                </a>
+            </div>
+        </div>
+
+        <!-- Футер -->
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: dan.nebor@mail.ru</p>
+                    <p>Телефон: +7 (916) 409-94-12</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Полезные ссылки</h3>
+                    <ul>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Права</a></li>
+                        <li><a href="#">Соцсети</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <div class="social-icons">
+                        <a href="https://vk.com" target="_blank"><img src="vk-icon.png" alt="ВКонтакте"></a>
+                        <a href="https://telegram.org" target="_blank"><img src="telegram-icon.png" alt="Telegram"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 HQP. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const topics = [
+            "Треугольники", "Четырёхугольники", "Окружности", "Площади фигур", "Объёмы тел", "Параллелограммы",
+            "Линейные уравнения", "Квадратные уравнения", "Системы уравнений", "Неравенства", "Многочлены", "Функции и графики", "Логарифмы", "Степени и корни",
+            "Натуральные числа", "Дроби", "Проценты", "Пропорции", "Делимость", "Отрицательные числа",
+            "Тригонометрические функции", "Тригонометрические уравнения", "Тригонометрические тождества", "Теоремы синусов и косинусов", "Единичная окружность",
+            "Основы вероятности", "Статистика", "Комбинаторика", "Случайные величины", "Распределения",
+            "Логика", "Множества", "Теория графов", "Алгоритмы",
+            "Матрицы", "Векторные пространства", "Определители", "Линейные преобразования", "Системы линейных уравнений",
+            "Пределы", "Интегралы", "Производные", "Исследование функций", "Ряды"
+        ];
+
+        const topicMap = {
+            "Треугольники": { page: "geometry.html", topicId: "triangles" },
+            "Четырёхугольники": { page: "geometry.html", topicId: "quadrilaterals" },
+            "Окружности": { page: "geometry.html", topicId: "circles" },
+            "Площади фигур": { page: "geometry.html", topicId: "areas" },
+            "Объёмы тел": { page: "geometry.html", topicId: "volumes" },
+            "Параллелограммы": { page: "geometry.html", topicId: "parallelograms" },
+            "Линейные уравнения": { page: "algebra.html", topicId: "linear_equations" },
+            "Квадратные уравнения": { page: "algebra.html", topicId: "quadratic_equations" },
+            "Системы уравнений": { page: "algebra.html", topicId: "systems_of_equations" },
+            "Неравенства": { page: "algebra.html", topicId: "inequalities" },
+            "Многочлены": { page: "algebra.html", topicId: "polynomials" },
+            "Функции и графики": { page: "algebra.html", topicId: "functions" },
+            "Логарифмы": { page: "algebra.html", topicId: "logarithms" },
+            "Степени и корни": { page: "algebra.html", topicId: "exponents" },
+            "Натуральные числа": { page: "arithmetic.html", topicId: "natural_numbers" },
+            "Дроби": { page: "arithmetic.html", topicId: "fractions" },
+            "Проценты": { page: "arithmetic.html", topicId: "percentages" },
+            "Пропорции": { page: "arithmetic.html", topicId: "ratios" },
+            "Делимость": { page: "arithmetic.html", topicId: "divisibility" },
+            "Отрицательные числа": { page: "arithmetic.html", topicId: "negative_numbers" },
+            "Тригонометрические функции": { page: "trigonom.html", topicId: "trigonometric_functions" },
+            "Тригонометрические уравнения": { page: "trigonom.html", topicId: "trigonometric_equations" },
+            "Тригонометрические тождества": { page: "trigonom.html", topicId: "trigonometric_identities" },
+            "Теоремы синусов и косинусов": { page: "trigonom.html", topicId: "law_of_sines_cosines" },
+            "Единичная окружность": { page: "trigonom.html", topicId: "unit_circle" },
+            "Основы вероятности": { page: "ptot.html", topicId: "basic_probability" },
+            "Статистика": { page: "ptot.html", topicId: "statistics" },
+            "Комбинаторика": { page: "ptot.html", topicId: "combinatorics" },
+            "Случайные величины": { page: "ptot.html", topicId: "random_variables" },
+            "Распределения": { page: "ptot.html", topicId: "distributions" },
+            "Логика": { page: "discrete_math.html", topicId: "logic" },
+            "Множества": { page: "discrete_math.html", topicId: "sets" },
+            "Теория графов": { page: "discrete_math.html", topicId: "graph_theory" },
+            "Алгоритмы": { page: "discrete_math.html", topicId: "algorithms" },
+            "Матрицы": { page: "lin_algebra.html", topicId: "matrices" },
+            "Векторные пространства": { page: "lin_algebra.html", topicId: "vector_spaces" },
+            "Определители": { page: "lin_algebra.html", topicId: "determinants" },
+            "Линейные преобразования": { page: "lin_algebra.html", topicId: "linear_transformations" },
+            "Системы линейных уравнений": { page: "lin_algebra.html", topicId: "systems_linear_equations" },
+            "Пределы": { page: "math_analysis.html", topicId: "limits" },
+            "Интегралы": { page: "math_analysis.html", topicId: "integrals" },
+            "Производные": { page: "math_analysis.html", topicId: "derivatives" },
+            "Исследование функций": { page: "math_analysis.html", topicId: "functions_analysis" },
+            "Ряды": { page: "math_analysis.html", topicId: "series" }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-input');
+            const suggestionsContainer = document.getElementById('search-suggestions');
+
+            searchInput.addEventListener('input', function() {
+                const inputValue = this.value.toLowerCase();
+                suggestionsContainer.innerHTML = '';
+
+                if (inputValue.length === 0) {
+                    suggestionsContainer.style.display = 'none';
+                    return;
+                }
+
+                const filteredTopics = topics.filter(topic =>
+                    topic.toLowerCase().includes(inputValue)
+                );
+
+                if (filteredTopics.length > 0) {
+                    filteredTopics.forEach(topic => {
+                        const suggestion = document.createElement('div');
+                        suggestion.textContent = topic;
+                        suggestion.addEventListener('click', function() {
+                            const topicInfo = topicMap[topic];
+                            if (topicInfo) {
+                                window.location.href = `${topicInfo.page}?topic=${topicInfo.topicId}`;
+                            }
+                        });
+                        suggestionsContainer.appendChild(suggestion);
+                    });
+                    suggestionsContainer.style.display = 'block';
+                } else {
+                    suggestionsContainer.style.display = 'none';
+                }
+            });
+
+            document.addEventListener('click', function(event) {
+                if (event.target !== searchInput) {
+                    suggestionsContainer.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

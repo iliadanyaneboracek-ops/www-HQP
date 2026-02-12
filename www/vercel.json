@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/algebra", "destination": "/algebra.html" },
+    { "source": "/arithmetic", "destination": "/arithmetic.html" },
+    { "source": "/geometry", "destination": "/geometry.html" },
+    { "source": "/lin_algebra", "destination": "/lin_algebra.html" },
+    { "source": "/math_analysis", "destination": "/math_analysis.html" },
+    { "source": "/ptot", "destination": "/ptot.html" },
+    { "source": "/trigonom", "destination": "/trigonom.html" }
+  ]
+}

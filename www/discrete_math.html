@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дискретная математика</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+            background-color: rgb(150, 150, 60);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: rgb(150, 150, 60);
+        }
+
+        #header {
+            width: 100%;
+            height: 120px;
+            background: #382f1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        #HQP_logo {
+            position: absolute;
+            left: 20px;
+            width: 60px;
+            height: auto;
+            transition: transform 0.3s;
+        }
+
+        #HQP_logo:hover {
+            transform: scale(1.05);
+        }
+
+        #discrete_math_main_name {
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            width: 100%;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            margin-top: 120px;
+            background-color: transparent;
+        }
+
+        .content-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-description {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #382f1c;
+        }
+
+        .theme-description h2 {
+            color: #382f1c;
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .theme-description p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .theme-description ul {
+            margin: 10px 0 10px 20px;
+            padding: 0;
+        }
+
+        .theme-description ul li {
+            margin-bottom: 5px;
+            color: #382f1c;
+        }
+
+        .subject-radio-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 40px auto;
+            padding: 0 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #382f1c;
+        }
+
+        .radio-item:hover {
+            background: #382f1c;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .radio-item span {
+            font-size: 15px;
+            color: #333;
+            user-select: none;
+        }
+
+        .radio-item:hover span {
+            color: #fff;
+        }
+
+        h2 {
+            color: #382f1c;
+            font-size: 22px;
+            margin-top: 30px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #382f1c;
+            text-align: center;
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.15em;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 6px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 5px 0;
+            border-left: 3px solid #382f1c;
+        }
+
+        .example {
+            background: rgba(255, 255, 255, 0.8);
+            border-left: 4px solid #382f1c;
+            padding: 12px 18px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #382f1c;
+            border-radius: 0 4px 4px 0;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+            padding: 0;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+            color: #382f1c;
+        }
+
+        a {
+            color: #382f1c;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #382f1c;
+            text-decoration: underline;
+        }
+
+        pre {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin: 15px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        strong {
+            color: #382f1c;
+            font-weight: 600;
+        }
+
+        .topic-content {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            border: 1px solid #382f1c;
+        }
+
+        .task {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            border-left: 3px solid #382f1c;
+        }
+
+        .answer-input {
+            margin-top: 10px;
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .answer-input.correct {
+            background-color: rgba(0, 255, 0, 0.2);
+            border-color: green;
+        }
+
+        .answer-input.incorrect {
+            background-color: rgba(255, 0, 0, 0.2);
+            border-color: red;
+        }
+
+        .check-button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #382f1c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .check-button:hover {
+            background: rgba(56, 47, 28, 0.8);
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #footer {
+            background-color: #382f1c;
+            color: white;
+            padding: 30px 0;
+            width: 100%;
+            margin-top: auto;
+            flex-shrink: 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+            filter: invert(1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div id="header">
+            <img id="HQP_logo" src="photo/HQP_logo.png" title="HQP.com" alt="HQP.com">
+            <div id="discrete_math_main_name">Дискретная математика</div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-wrapper">
+                <div class="theme-description">
+                    <h2>Дискретная математика</h2>
+                    <p><strong>Описание:</strong> Дискретная математика изучает математические структуры, которые являются дискретными, то есть не непрерывными. Она включает в себя изучение объектов, которые можно пересчитать или которые имеют отдельные, разделённые значения.</p>
+                    <p><strong>Применение в жизни:</strong></p>
+                    <ul>
+                        <li>Компьютерные науки: алгоритмы, структуры данных, криптография.</li>
+                        <li>Теория информации и кодирование.</li>
+                        <li>Сетевые технологии и маршрутизация.</li>
+                        <li>Базы данных и системы управления.</li>
+                        <li>Искусственный интеллект и машинное обучение.</li>
+                    </ul>
+                </div>
+
+                <div class="subject-radio-container">
+                    <div class="radio-item" onclick="showTopic('logic')">
+                        <span>Логика</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('sets')">
+                        <span>Множества</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('graph_theory')">
+                        <span>Теория графов</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('combinatorics')">
+                        <span>Комбинаторика</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('algorithms')">
+                        <span>Алгоритмы</span>
+                    </div>
+                </div>
+
+                <!-- Логика -->
+                <div id="logic" class="topic-content">
+                    <h2>Логика</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Математическая логика изучает принципы правильного рассуждения. Основные понятия:</p>
+                    <ul>
+                        <li><strong>Высказывания</strong>: утверждения, которые могут быть истинными или ложными.</li>
+                        <li><strong>Логические операции</strong>: конъюнкция (∧), дизъюнкция (∨), отрицание (¬), импликация (→), эквиваленция (↔).</li>
+                        <li><strong>Таблицы истинности</strong>: таблицы, показывающие значения сложных высказываний.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Постройте таблицу истинности для высказывания A ∧ B.
+                        <br>
+                        Решение:
+                        <pre>
+                        A | B | A ∧ B
+                        0 | 0 |   0
+                        0 | 1 |   0
+                        1 | 0 |   0
+                        1 | 1 |   1
+                        </pre>
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Постройте таблицу истинности для высказывания A ∨ ¬B.</p>
+                        <input type="text" class="answer-input" id="logic_task_1" placeholder="Введите ответ в формате: A|B|A∨¬B 0|0|1, 0|1|0, 1|0|1, 1|1|1">
+                        <button class="check-button" onclick="checkAnswer('logic_task_1', '0|0|1, 0|1|0, 1|0|1, 1|1|1', 'logic_result_1')">Проверить</button>
+                        <div class="result" id="logic_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Множества -->
+                <div id="sets" class="topic-content">
+                    <h2>Множества</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Множество — это совокупность различных объектов, рассматриваемых как единое целое. Основные понятия:</p>
+                    <ul>
+                        <li><strong>Элементы множества</strong>: объекты, входящие в множество.</li>
+                        <li><strong>Подмножество</strong>: множество, все элементы которого принадлежат другому множеству.</li>
+                        <li><strong>Операции над множествами</strong>: объединение (∪), пересечение (∩), разность (\), дополнение.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Даны множества A = {1, 2, 3} и B = {2, 3, 4}. Найдите A ∪ B и A ∩ B.
+                        <br>
+                        Решение: A ∪ B = {1, 2, 3, 4}, A ∩ B = {2, 3}.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Даны множества X = {a, b, c} и Y = {b, c, d}. Найдите X \ Y.</p>
+                        <input type="text" class="answer-input" id="sets_task_1" placeholder="Введите ответ в формате {a,b}">
+                        <button class="check-button" onclick="checkAnswer('sets_task_1', '{a}', 'sets_result_1')">Проверить</button>
+                        <div class="result" id="sets_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Теория графов -->
+                <div id="graph_theory" class="topic-content">
+                    <h2>Теория графов</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Граф — это совокупность вершин, соединённых рёбрами. Основные понятия:</p>
+                    <ul>
+                        <li><strong>Вершины и рёбра</strong>: основные элементы графа.</li>
+                        <li><strong>Ориентированные и неориентированные графы</strong>: направление рёбер.</li>
+                        <li><strong>Связность</strong>: возможность перехода между любыми вершинами.</li>
+                        <li><strong>Пути и циклы</strong>: последовательности вершин.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Постройте граф с 4 вершинами, где каждая вершина соединена с двумя другими.
+                        <pre>
+                          1
+                         / \
+                        2---3
+                         \ /
+                          4
+                        </pre>
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Сколько рёбер в полном графе с 5 вершинами?</p>
+                        <input type="text" class="answer-input" id="graph_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('graph_task_1', '10', 'graph_result_1')">Проверить</button>
+                        <div class="result" id="graph_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Комбинаторика -->
+                <div id="combinatorics" class="topic-content">
+                    <h2>Комбинаторика</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Комбинаторика изучает способы подсчёта числа комбинаций объектов. Основные формулы:</p>
+                    <ul>
+                        <li><strong>Перестановки</strong>: P(n) = n!</li>
+                        <li><strong>Сочетания</strong>: C(n, k) = n! / (k!(n - k)!)</li>
+                        <li><strong>Размещения</strong>: A(n, k) = n! / (n - k)!</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Сколькими способами можно выбрать 3 книги из 5?
+                        <br>
+                        Решение: C(5, 3) = 5! / (3! × 2!) = 10.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Сколькими способами можно расставить 4 книги на полке?</p>
+                        <input type="text" class="answer-input" id="combinatorics_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('combinatorics_task_1', '24', 'combinatorics_result_1')">Проверить</button>
+                        <div class="result" id="combinatorics_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Алгоритмы -->
+                <div id="algorithms" class="topic-content">
+                    <h2>Алгоритмы</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Алгоритм — это конечная последовательность шагов для решения задачи. Основные понятия:</p>
+                    <ul>
+                        <li><strong>Сложность алгоритмов</strong>: оценка времени и памяти, необходимых для выполнения.</li>
+                        <li><strong>Рекурсия</strong>: вызов функцией самой себя.</li>
+                        <li><strong>Жадные алгоритмы</strong>: выбор локально оптимального решения.</li>
+                        <li><strong>Динамическое программирование</strong>: разбиение задачи на подзадачи.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Алгоритм Евклида для нахождения наибольшего общего делителя (НОД) двух чисел.
+                        <pre>
+                        1. Если a = b, то НОД = a.
+                        2. Если a > b, то НОД(a, b) = НОД(a - b, b).
+                        3. Если b > a, то НОД(a, b) = НОД(a, b - a).
+                        </pre>
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите НОД чисел 48 и 18 с помощью алгоритма Евклида.</p>
+                        <input type="text" class="answer-input" id="algorithms_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('algorithms_task_1', '6', 'algorithms_result_1')">Проверить</button>
+                        <div class="result" id="algorithms_result_1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: dan.nebor@mail.ru</p>
+                    <p>Телефон: +7 (916) 409-94-12</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Полезные ссылки</h3>
+                    <ul>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Права</a></li>
+                        <li><a href="#">Соцсети</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <div class="social-icons">
+                        <a href="https://vk.com" target="_blank"><img src="vk-icon.png" alt="ВКонтакте"></a>
+                        <a href="https://telegram.org" target="_blank"><img src="telegram-icon.png" alt="Telegram"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 HQP. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function showTopic(topicId) {
+            const allTopics = document.querySelectorAll('.topic-content');
+            allTopics.forEach(topic => {
+                topic.style.display = 'none';
+            });
+
+            const selectedTopic = document.getElementById(topicId);
+            if (selectedTopic) {
+                selectedTopic.style.display = 'block';
+            }
+        }
+
+        function checkAnswer(inputId, correctAnswer, resultId) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultElement = document.getElementById(resultId);
+            const inputElement = document.getElementById(inputId);
+
+            inputElement.classList.remove('correct', 'incorrect');
+
+            if (userAnswer === correctAnswer) {
+                resultElement.textContent = "Правильно!";
+                resultElement.style.color = "green";
+                inputElement.classList.add('correct');
+            } else {
+                resultElement.textContent = `Неправильно. Правильный ответ: ${correctAnswer}`;
+                resultElement.style.color = "red";
+                inputElement.classList.add('incorrect');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const topicId = urlParams.get('topic');
+
+            if (topicId) {
+                showTopic(topicId);
+
+                const allRadioItems = document.querySelectorAll('.radio-item');
+                allRadioItems.forEach(item => {
+                    item.style.background = 'rgba(255, 255, 255, 0.8)';
+                    item.querySelector('span').style.color = '#333';
+                });
+
+                const selectedRadioItem = document.querySelector(`.radio-item[onclick="showTopic('${topicId}')"]`);
+                if (selectedRadioItem) {
+                    selectedRadioItem.style.background = '#382f1c';
+                    selectedRadioItem.querySelector('span').style.color = '#fff';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

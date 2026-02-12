@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подготовка по арифметике</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+            background-color: rgb(150, 150, 60);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: rgb(150, 150, 60);
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: rgb(150, 150, 60);
+        }
+
+        #header {
+            width: 100%;
+            height: 120px;
+            background: #382f1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        #HQP_logo {
+            position: absolute;
+            left: 20px;
+            width: 60px;
+            height: auto;
+            transition: transform 0.3s;
+        }
+
+        #HQP_logo:hover {
+            transform: scale(1.05);
+        }
+
+        #arithmetic_main_name {
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            margin-top: 120px;
+            background-color: transparent;
+        }
+
+        .content-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-description {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #382f1c;
+        }
+
+        .theme-description h2 {
+            color: #382f1c;
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .theme-description p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .theme-description ul {
+            margin: 10px 0 10px 20px;
+            padding: 0;
+        }
+
+        .theme-description ul li {
+            margin-bottom: 5px;
+            color: #382f1c;
+        }
+
+        .subject-radio-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 40px auto;
+            padding: 0 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #382f1c;
+        }
+
+        .radio-item:hover {
+            background: #382f1c;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .radio-item span {
+            font-size: 15px;
+            color: #333;
+            user-select: none;
+        }
+
+        .radio-item:hover span {
+            color: #fff;
+        }
+
+        h2 {
+            color: #382f1c;
+            font-size: 22px;
+            margin-top: 30px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #382f1c;
+            text-align: center;
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.15em;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 6px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 5px 0;
+            border-left: 3px solid #382f1c;
+        }
+
+        .example {
+            background: rgba(255, 255, 255, 0.8);
+            border-left: 4px solid #382f1c;
+            padding: 12px 18px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #382f1c;
+            border-radius: 0 4px 4px 0;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+            padding: 0;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+            color: #382f1c;
+        }
+
+        a {
+            color: #382f1c;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #382f1c;
+            text-decoration: underline;
+        }
+
+        pre {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin: 15px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        strong {
+            color: #382f1c;
+            font-weight: 600;
+        }
+
+        .topic-content {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            border: 1px solid #382f1c;
+        }
+
+        .task {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            border-left: 3px solid #382f1c;
+        }
+
+        .answer-input {
+            margin-top: 10px;
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .answer-input.correct {
+            background-color: rgba(0, 255, 0, 0.2);
+            border-color: green;
+        }
+
+        .answer-input.incorrect {
+            background-color: rgba(255, 0, 0, 0.2);
+            border-color: red;
+        }
+
+        .check-button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #382f1c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .check-button:hover {
+            background: rgba(56, 47, 28, 0.8);
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #footer {
+            background-color: #382f1c;
+            color: white;
+            padding: 30px 0;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+            filter: invert(1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div id="header">
+            <img id="HQP_logo" src="photo/HQP_logo.png" title="HQP.com" alt="HQP.com">
+            <div id="arithmetic_main_name">Арифметика</div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-wrapper">
+                <div class="theme-description">
+                    <h2>Арифметика</h2>
+                    <p><strong>Описание:</strong> Арифметика — это раздел математики, изучающий числа и основные операции над ними: сложение, вычитание, умножение и деление. Это основа для понимания всех других разделов математики.</p>
+                    <p><strong>Применение в жизни:</strong></p>
+                    <ul>
+                        <li>Планирование бюджета и расходов.</li>
+                        <li>Расчет времени и расписаний.</li>
+                        <li>Приготовление пищи и изменение пропорций в рецептах.</li>
+                        <li>Покупки и расчет скидок.</li>
+                        <li>Измерения при ремонте или строительстве.</li>
+                    </ul>
+                </div>
+
+                <div class="subject-radio-container">
+                    <div class="radio-item" onclick="showTopic('natural_numbers')">
+                        <span>Натуральные числа</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('fractions')">
+                        <span>Дроби</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('percentages')">
+                        <span>Проценты</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('ratios')">
+                        <span>Пропорции</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('divisibility')">
+                        <span>Делимость</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('negative_numbers')">
+                        <span>Отрицательные числа</span>
+                    </div>
+                </div>
+
+                <!-- Натуральные числа -->
+                <div id="natural_numbers" class="topic-content">
+                    <h2>Натуральные числа</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Натуральные числа — это числа, используемые для счёта: 1, 2, 3, 4, 5, ...</p>
+                    <p>Свойства натуральных чисел:</p>
+                    <ul>
+                        <li>Коммутативность сложения: <span class="formula">a + b = b + a</span>.</li>
+                        <li>Ассоциативность сложения: <span class="formula">(a + b) + c = a + (b + c)</span>.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите сумму чисел 15 и 27.
+                        <br>
+                        Решение: 15 + 27 = 42.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите сумму чисел 34 и 48.</p>
+                        <input type="text" class="answer-input" id="natural_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('natural_task_1', '82', 'natural_result_1')">Проверить</button>
+                        <div class="result" id="natural_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Дроби -->
+                <div id="fractions" class="topic-content">
+                    <h2>Дроби</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Дробь — это число, состоящее из одной или нескольких частей единицы. Виды дробей:</p>
+                    <ul>
+                        <li><strong>Обыкновенные</strong>: <span class="formula">a/b</span>.</li>
+                        <li><strong>Десятичные</strong>: 0.5, 0.75.</li>
+                    </ul>
+                    <p>Сложение дробей с одинаковыми знаменателями:</p>
+                    <div class="formula">a/b + c/b = (a + c)/b</div>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите сумму дробей 1/4 и 3/4.
+                        <br>
+                        Решение: 1/4 + 3/4 = 4/4 = 1.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите сумму дробей 2/5 и 1/5.</p>
+                        <input type="text" class="answer-input" id="fraction_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('fraction_task_1', '3/5', 'fraction_result_1')">Проверить</button>
+                        <div class="result" id="fraction_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Проценты -->
+                <div id="percentages" class="topic-content">
+                    <h2>Проценты</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Процент — это сотая часть числа. Обозначается знаком <span class="formula">%</span>.</p>
+                    <p>Формула для нахождения процента от числа:</p>
+                    <div class="formula">a% от b = (a × b) / 100</div>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите 20% от числа 50.
+                        <br>
+                        Решение: (20 × 50) / 100 = 10.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите 15% от числа 200.</p>
+                        <input type="text" class="answer-input" id="percentage_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('percentage_task_1', '30', 'percentage_result_1')">Проверить</button>
+                        <div class="result" id="percentage_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Пропорции -->
+                <div id="ratios" class="topic-content">
+                    <h2>Пропорции</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Пропорция — это равенство двух отношений: <span class="formula">a/b = c/d</span>.</p>
+                    <p>Свойство пропорции:</p>
+                    <div class="formula">a × d = b × c</div>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Решите пропорцию: 2/3 = x/6.
+                        <br>
+                        Решение: 2 × 6 = 3 × x ⇒ x = 4.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Решите пропорцию: 4/5 = y/10.</p>
+                        <input type="text" class="answer-input" id="ratio_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('ratio_task_1', '8', 'ratio_result_1')">Проверить</button>
+                        <div class="result" id="ratio_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Делимость -->
+                <div id="divisibility" class="topic-content">
+                    <h2>Делимость</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Число <strong>a</strong> делится на число <strong>b</strong>, если существует число <strong>c</strong>, такое что <span class="formula">a = b × c</span>.</p>
+                    <p>Признаки делимости:</p>
+                    <ul>
+                        <li>На 2: если число чётное.</li>
+                        <li>На 3: если сумма цифр делится на 3.</li>
+                        <li>На 5: если последняя цифра 0 или 5.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Проверьте, делится ли число 123 на 3.
+                        <br>
+                        Решение: 1 + 2 + 3 = 6, 6 делится на 3 ⇒ да.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Проверьте, делится ли число 456 на 2.</p>
+                        <input type="text" class="answer-input" id="divisibility_task_1" placeholder="Введите ответ (да/нет)">
+                        <button class="check-button" onclick="checkAnswer('divisibility_task_1', 'да', 'divisibility_result_1')">Проверить</button>
+                        <div class="result" id="divisibility_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Отрицательные числа -->
+                <div id="negative_numbers" class="topic-content">
+                    <h2>Отрицательные числа</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Отрицательные числа — это числа со знаком <span class="formula">−</span>.</p>
+                    <p>Правила сложения:</p>
+                    <ul>
+                        <li>Если знаки одинаковые: <span class="formula">a + b</span>.</li>
+                        <li>Если знаки разные: <span class="formula">|a| - |b|</span> (знак результата как у большего по модулю).</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите сумму чисел -7 и 5.
+                        <br>
+                        Решение: |-7| > |5| ⇒ результат отрицательный: -7 + 5 = -2.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите сумму чисел -12 и 8.</p>
+                        <input type="text" class="answer-input" id="negative_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('negative_task_1', '-4', 'negative_result_1')">Проверить</button>
+                        <div class="result" id="negative_result_1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: dan.nebor@mail.ru</p>
+                    <p>Телефон: +7 (916) 409-94-12</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Полезные ссылки</h3>
+                    <ul>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Права</a></li>
+                        <li><a href="#">Соцсети</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <div class="social-icons">
+                        <a href="https://vk.com" target="_blank"><img src="vk-icon.png" alt="ВКонтакте"></a>
+                        <a href="https://telegram.org" target="_blank"><img src="telegram-icon.png" alt="Telegram"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 HQP. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function showTopic(topicId) {
+            const allTopics = document.querySelectorAll('.topic-content');
+            allTopics.forEach(topic => {
+                topic.style.display = 'none';
+            });
+
+            const selectedTopic = document.getElementById(topicId);
+            if (selectedTopic) {
+                selectedTopic.style.display = 'block';
+            }
+
+            // Снимаем выделение со всех пунктов меню
+            const allRadioItems = document.querySelectorAll('.radio-item');
+            allRadioItems.forEach(item => {
+                item.style.background = 'rgba(255, 255, 255, 0.8)';
+                item.querySelector('span').style.color = '#333';
+            });
+
+            // Выделяем активный пункт меню
+            const selectedRadioItem = document.querySelector(`.radio-item[onclick="showTopic('${topicId}')"]`);
+            if (selectedRadioItem) {
+                selectedRadioItem.style.background = '#382f1c';
+                selectedRadioItem.querySelector('span').style.color = '#fff';
+            }
+        }
+
+        function checkAnswer(inputId, correctAnswer, resultId) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultElement = document.getElementById(resultId);
+            const inputElement = document.getElementById(inputId);
+
+            inputElement.classList.remove('correct', 'incorrect');
+
+            if (userAnswer === correctAnswer) {
+                resultElement.textContent = "Правильно!";
+                resultElement.style.color = "green";
+                inputElement.classList.add('correct');
+            } else {
+                resultElement.textContent = `Неправильно. Правильный ответ: ${correctAnswer}`;
+                resultElement.style.color = "red";
+                inputElement.classList.add('incorrect');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const topicId = urlParams.get('topic');
+
+            if (topicId) {
+                showTopic(topicId);
+            }
+        });
+    </script>
+</body>
+</html>

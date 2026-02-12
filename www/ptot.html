@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теория вероятности и статистика</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+            background-color: rgb(150, 150, 60);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: rgb(150, 150, 60);
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: rgb(150, 150, 60);
+        }
+
+        #header {
+            width: 100%;
+            height: 120px;
+            background: #382f1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        #HQP_logo {
+            position: absolute;
+            left: 20px;
+            width: 60px;
+            height: auto;
+            transition: transform 0.3s;
+        }
+
+        #HQP_logo:hover {
+            transform: scale(1.05);
+        }
+
+        #probability_main_name {
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            margin-top: 120px;
+            background-color: transparent;
+        }
+
+        .content-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-description {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #382f1c;
+        }
+
+        .theme-description h2 {
+            color: #382f1c;
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .theme-description p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .theme-description ul {
+            margin: 10px 0 10px 20px;
+            padding: 0;
+        }
+
+        .theme-description ul li {
+            margin-bottom: 5px;
+            color: #382f1c;
+        }
+
+        .subject-radio-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 40px auto;
+            padding: 0 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #382f1c;
+        }
+
+        .radio-item:hover {
+            background: #382f1c;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .radio-item span {
+            font-size: 15px;
+            color: #333;
+            user-select: none;
+        }
+
+        .radio-item:hover span {
+            color: #fff;
+        }
+
+        h2 {
+            color: #382f1c;
+            font-size: 22px;
+            margin-top: 30px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #382f1c;
+            text-align: center;
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.15em;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 6px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 5px 0;
+            border-left: 3px solid #382f1c;
+        }
+
+        .example {
+            background: rgba(255, 255, 255, 0.8);
+            border-left: 4px solid #382f1c;
+            padding: 12px 18px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #382f1c;
+            border-radius: 0 4px 4px 0;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+            padding: 0;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+            color: #382f1c;
+        }
+
+        a {
+            color: #382f1c;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #382f1c;
+            text-decoration: underline;
+        }
+
+        pre {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin: 15px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        strong {
+            color: #382f1c;
+            font-weight: 600;
+        }
+
+        .topic-content {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            border: 1px solid #382f1c;
+        }
+
+        .task {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            border-left: 3px solid #382f1c;
+        }
+
+        .answer-input {
+            margin-top: 10px;
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .answer-input.correct {
+            background-color: rgba(0, 255, 0, 0.2);
+            border-color: green;
+        }
+
+        .answer-input.incorrect {
+            background-color: rgba(255, 0, 0, 0.2);
+            border-color: red;
+        }
+
+        .check-button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #382f1c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .check-button:hover {
+            background: rgba(56, 47, 28, 0.8);
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #footer {
+            background-color: #382f1c;
+            color: white;
+            padding: 30px 0;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+            filter: invert(1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div id="header">
+            <img id="HQP_logo" src="photo/HQP_logo.png" title="HQP.com" alt="HQP.com">
+            <div id="probability_main_name">Теория вероятности и статистика</div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-wrapper">
+                <div class="theme-description">
+                    <h2>Теория вероятности и статистика</h2>
+                    <p><strong>Описание:</strong> Теория вероятностей изучает случайные события и их закономерности, а статистика занимается сбором, анализом и интерпретацией данных. Эти разделы математики широко применяются в различных областях науки и жизни.</p>
+                    <p><strong>Применение в жизни:</strong></p>
+                    <ul>
+                        <li>Прогнозирование погоды и природных явлений.</li>
+                        <li>Анализ данных в медицине и биологии.</li>
+                        <li>Оценка рисков в финансах и страховании.</li>
+                        <li>Контроль качества в производстве.</li>
+                        <li>Анализ результатов опросов и исследований.</li>
+                    </ul>
+                </div>
+
+                <div class="subject-radio-container">
+                    <div class="radio-item" onclick="showTopic('basic_probability')">
+                        <span>Основы вероятности</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('statistics')">
+                        <span>Статистика</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('combinatorics')">
+                        <span>Комбинаторика</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('random_variables')">
+                        <span>Случайные величины</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('distributions')">
+                        <span>Распределения</span>
+                    </div>
+                </div>
+
+                <!-- Основы вероятности -->
+                <div id="basic_probability" class="topic-content">
+                    <h2>Основы вероятности</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Вероятность события — это мера возможности его наступления. Вероятность вычисляется как отношение числа благоприятных исходов к общему числу возможных исходов.</p>
+                    <div class="formula">P(A) = (число благоприятных исходов) / (общее число исходов)</div>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        В урне 3 красных и 2 синих шара. Какова вероятность вытащить красный шар?
+                        <br>
+                        Решение: P(красный) = 3 / (3 + 2) = 3/5 = 0.6.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>В урне 4 белых и 5 чёрных шаров. Какова вероятность вытащить чёрный шар?</p>
+                        <input type="text" class="answer-input" id="probability_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('probability_task_1', '0.556', 'probability_result_1')">Проверить</button>
+                        <div class="result" id="probability_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Статистика -->
+                <div id="statistics" class="topic-content">
+                    <h2>Статистика</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Статистика изучает методы сбора, анализа и интерпретации данных. Основные понятия:</p>
+                    <ul>
+                        <li><strong>Среднее арифметическое</strong>: сумма всех значений, делённая на их количество.</li>
+                        <li><strong>Мода</strong>: значение, встречающееся чаще всего.</li>
+                        <li><strong>Медиана</strong>: значение, делящее упорядоченный набор данных пополам.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите среднее арифметическое чисел: 2, 4, 6, 8.
+                        <br>
+                        Решение: (2 + 4 + 6 + 8) / 4 = 5.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите медиану набора чисел: 1, 3, 5, 7, 9.</p>
+                        <input type="text" class="answer-input" id="statistics_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('statistics_task_1', '5', 'statistics_result_1')">Проверить</button>
+                        <div class="result" id="statistics_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Комбинаторика -->
+                <div id="combinatorics" class="topic-content">
+                    <h2>Комбинаторика</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Комбинаторика изучает способы подсчёта числа комбинаций объектов. Основные формулы:</p>
+                    <ul>
+                        <li><strong>Перестановки</strong>: P(n) = n!</li>
+                        <li><strong>Сочетания</strong>: C(n, k) = n! / (k!(n - k)!)</li>
+                        <li><strong>Размещения</strong>: A(n, k) = n! / (n - k)!</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Сколькими способами можно выбрать 2 книги из 5?
+                        <br>
+                        Решение: C(5, 2) = 5! / (2! × 3!) = 10.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Сколькими способами можно расставить 3 книги на полке?</p>
+                        <input type="text" class="answer-input" id="combinatorics_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('combinatorics_task_1', '6', 'combinatorics_result_1')">Проверить</button>
+                        <div class="result" id="combinatorics_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Случайные величины -->
+                <div id="random_variables" class="topic-content">
+                    <h2>Случайные величины</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Случайная величина — это величина, которая в результате испытания может принимать различные значения с определёнными вероятностями.</p>
+                    <p>Основные характеристики:</p>
+                    <ul>
+                        <li><strong>Математическое ожидание</strong>: среднее значение случайной величины.</li>
+                        <li><strong>Дисперсия</strong>: мера разброса значений случайной величины.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите математическое ожидание случайной величины, принимающей значения 1, 2, 3 с вероятностями 0.2, 0.3, 0.5 соответственно.
+                        <br>
+                        Решение: M(X) = 1×0.2 + 2×0.3 + 3×0.5 = 2.3.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите дисперсию случайной величины, принимающей значения 2 и 4 с вероятностями 0.5.</p>
+                        <input type="text" class="answer-input" id="random_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('random_task_1', '1', 'random_result_1')">Проверить</button>
+                        <div class="result" id="random_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Распределения -->
+                <div id="distributions" class="topic-content">
+                    <h2>Распределения</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Распределение вероятностей описывает, как вероятности распределены между возможными значениями случайной величины.</p>
+                    <p>Основные распределения:</p>
+                    <ul>
+                        <li><strong>Биномиальное</strong>: число успехов в серии независимых испытаний.</li>
+                        <li><strong>Нормальное</strong>: симметричное распределение, описывающее многие природные явления.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Монету подбрасывают 3 раза. Какова вероятность выпадения ровно 2 орлов?
+                        <br>
+                        Решение: C(3, 2) × (0.5)² × (0.5)¹ = 3 × 0.25 × 0.5 = 0.375.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Монету подбрасывают 4 раза. Какова вероятность выпадения ровно 3 орлов?</p>
+                        <input type="text" class="answer-input" id="distribution_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('distribution_task_1', '0.25', 'distribution_result_1')">Проверить</button>
+                        <div class="result" id="distribution_result_1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: dan.nebor@mail.ru</p>
+                    <p>Телефон: +7 (916) 409-94-12</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Полезные ссылки</h3>
+                    <ul>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Права</a></li>
+                        <li><a href="#">Соцсети</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <div class="social-icons">
+                        <a href="https://vk.com" target="_blank"><img src="vk-icon.png" alt="ВКонтакте"></a>
+                        <a href="https://telegram.org" target="_blank"><img src="telegram-icon.png" alt="Telegram"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 HQP. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function showTopic(topicId) {
+            const allTopics = document.querySelectorAll('.topic-content');
+            allTopics.forEach(topic => {
+                topic.style.display = 'none';
+            });
+
+            const selectedTopic = document.getElementById(topicId);
+            if (selectedTopic) {
+                selectedTopic.style.display = 'block';
+            }
+        }
+
+        function checkAnswer(inputId, correctAnswer, resultId) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultElement = document.getElementById(resultId);
+            const inputElement = document.getElementById(inputId);
+
+            inputElement.classList.remove('correct', 'incorrect');
+
+            if (userAnswer === correctAnswer) {
+                resultElement.textContent = "Правильно!";
+                resultElement.style.color = "green";
+                inputElement.classList.add('correct');
+            } else {
+                resultElement.textContent = `Неправильно. Правильный ответ: ${correctAnswer}`;
+                resultElement.style.color = "red";
+                inputElement.classList.add('incorrect');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const topicId = urlParams.get('topic');
+
+            if (topicId) {
+                showTopic(topicId);
+
+                const allRadioItems = document.querySelectorAll('.radio-item');
+                allRadioItems.forEach(item => {
+                    item.style.background = 'rgba(255, 255, 255, 0.8)';
+                    item.querySelector('span').style.color = '#333';
+                });
+
+                const selectedRadioItem = document.querySelector(`.radio-item[onclick="showTopic('${topicId}')"]`);
+                if (selectedRadioItem) {
+                    selectedRadioItem.style.background = '#382f1c';
+                    selectedRadioItem.querySelector('span').style.color = '#fff';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

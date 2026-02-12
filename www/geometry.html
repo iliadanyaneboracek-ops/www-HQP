@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подготовка по геометрии</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: rgb(150, 150, 60);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        #header {
+            width: 100%;
+            height: 160px;
+            background: #382f1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        #HQP_logo {
+            position: absolute;
+            left: 20px;
+            width: 60px;
+            height: auto;
+            transition: transform 0.3s;
+        }
+
+        #HQP_logo:hover {
+            transform: scale(1.05);
+        }
+
+        #geometry_main_name {
+            color: #fff;
+            font-size: 54px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            background-color: transparent;
+        }
+
+        .theme-description {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #382f1c;
+        }
+
+        .theme-description h2 {
+            color: #382f1c;
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .theme-description p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .theme-description ul {
+            margin: 10px 0 10px 20px;
+            padding: 0;
+        }
+
+        .theme-description ul li {
+            margin-bottom: 5px;
+            color: #382f1c;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .subject-radio-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #382f1c;
+        }
+
+        .radio-item:hover {
+            background: #382f1c;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .radio-item span {
+            font-size: 15px;
+            color: #333;
+            user-select: none;
+        }
+
+        .radio-item:hover span {
+            color: #fff;
+        }
+
+        h2 {
+            color: #382f1c;
+            font-size: 22px;
+            margin-top: 30px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #382f1c;
+            text-align: center;
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.15em;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 6px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 5px 0;
+            border-left: 3px solid #382f1c;
+        }
+
+        .example {
+            background: rgba(255, 255, 255, 0.8);
+            border-left: 4px solid #382f1c;
+            padding: 12px 18px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #382f1c;
+            border-radius: 0 4px 4px 0;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+            padding: 0;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+            color: #382f1c;
+        }
+
+        a {
+            color: #382f1c;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #382f1c;
+            text-decoration: underline;
+        }
+
+        pre {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin: 15px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        strong {
+            color: #382f1c;
+            font-weight: 600;
+        }
+
+        .topic-content {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            border: 1px solid #382f1c;
+        }
+
+        .task {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            border-left: 3px solid #382f1c;
+        }
+
+        .answer-input {
+            margin-top: 10px;
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .answer-input.correct {
+            background-color: rgba(0, 255, 0, 0.2);
+            border-color: green;
+        }
+
+        .answer-input.incorrect {
+            background-color: rgba(255, 0, 0, 0.2);
+            border-color: red;
+        }
+
+        .check-button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #382f1c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .check-button:hover {
+            background: rgba(56, 47, 28, 0.8);
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #footer {
+            background-color: #382f1c;
+            color: white;
+            padding: 30px 0;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+            filter: invert(1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div id="header">
+            <img id="HQP_logo" src="photo/HQP_logo.png" title="HQP.com" alt="HQP.com">
+            <div id="geometry_main_name">Геометрия</div>
+        </div>
+
+        <div class="main-content">
+            <!-- Блок описания темы -->
+            <div class="theme-description">
+                <h2>Геометрия</h2>
+                <p><strong>Описание:</strong> Геометрия — это раздел математики, изучающий пространственные структуры, формы и их свойства. Она включает в себя планиметрию (геометрию на плоскости) и стереометрию (геометрию в пространстве). Геометрия помогает развивать логическое мышление, пространственное воображение и аналитические навыки.</p>
+                <p><strong>Применение в жизни:</strong></p>
+                <ul>
+                    <li>Архитектура и строительство: проектирование зданий, расчёт нагрузок и форм.</li>
+                    <li>Дизайн: создание эргономичных и эстетичных предметов.</li>
+                    <li>Инженерия: конструирование механизмов, машин и сооружений.</li>
+                    <li>Компьютерная графика: моделирование 3D-объектов и анимация.</li>
+                    <li>Навигация: построение маршрутов, картография.</li>
+                    <li>Искусство: создание произведений с точными пропорциями.</li>
+                </ul>
+            </div>
+
+            <div class="content">
+                <div class="subject-radio-container">
+                    <div class="radio-item" onclick="showTopic('triangles')">
+                        <span>Треугольники</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('parallelograms')">
+                        <span>Параллелограммы</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('quadrilaterals')">
+                        <span>Четырёхугольники</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('circles')">
+                        <span>Окружности</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('areas')">
+                        <span>Площади фигур</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('volumes')">
+                        <span>Объёмы тел</span>
+                    </div>
+                </div>
+
+                <!-- Треугольники -->
+                <div id="triangles" class="topic-content">
+                    <h2>Треугольники</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Треугольник — это фигура с тремя сторонами и тремя углами. Сумма углов треугольника всегда равна <span class="formula">180°</span>.</p>
+                    <p>Виды треугольников:</p>
+                    <ul>
+                        <li><strong>Разносторонние</strong> — все стороны разной длины.</li>
+                        <li><strong>Равнобедренные</strong> — две стороны равны.</li>
+                        <li><strong>Равносторонние</strong> — все стороны равны.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите угол C в треугольнике ABC, если угол A = 50°, угол B = 70°.
+                        <br>
+                        Решение: угол C = 180° - 50° - 70° = 60°.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите угол B в треугольнике ABC, если угол A = 30°, угол C = 100°.</p>
+                        <input type="text" class="answer-input" id="triangle_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('triangle_task_1', '50', 'triangle_result_1')">Проверить</button>
+                        <div class="result" id="triangle_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Параллелограммы -->
+                <div id="parallelograms" class="topic-content">
+                    <h2>Параллелограммы</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Параллелограмм — это четырёхугольник, у которого противоположные стороны параллельны и равны по длине.</p>
+                    <p>Свойства:</p>
+                    <ul>
+                        <li>Противоположные стороны равны и параллельны.</li>
+                        <li>Противоположные углы равны.</li>
+                        <li>Диагонали пересекаются и делятся точкой пересечения пополам.</li>
+                    </ul>
+                    <p>Формулы:</p>
+                    <ul>
+                        <li><strong>Периметр</strong>: <span class="formula">P = 2(a + b)</span>.</li>
+                        <li><strong>Площадь</strong>: <span class="formula">S = a × h</span>, где <span class="formula">h</span> — высота.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите площадь параллелограмма со сторонами 6 см и 8 см, если высота, опущенная на сторону 6 см, равна 5 см.
+                        <br>
+                        Решение: S = 6 × 5 = 30 см².
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите площадь параллелограмма со сторонами 10 см и 12 см, если высота, опущенная на сторону 10 см, равна 8 см.</p>
+                        <input type="text" class="answer-input" id="parallelogram_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('parallelogram_task_1', '80', 'parallelogram_result_1')">Проверить</button>
+                        <div class="result" id="parallelogram_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Четырёхугольники -->
+                <div id="quadrilaterals" class="topic-content">
+                    <h2>Четырёхугольники</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Четырёхугольник — это фигура с четырьмя сторонами. Виды:</p>
+                    <ul>
+                        <li><strong>Параллелограмм</strong> — противоположные стороны параллельны.</li>
+                        <li><strong>Прямоугольник</strong> — все углы прямые.</li>
+                        <li><strong>Ромб</strong> — все стороны равны.</li>
+                        <li><strong>Квадрат</strong> — все стороны равны, все углы прямые.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите периметр квадрата со стороной 5 см.
+                        <br>
+                        Решение: периметр = 4 × 5 = 20 см.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите периметр прямоугольника со сторонами 6 см и 8 см.</p>
+                        <input type="text" class="answer-input" id="quadrilateral_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('quadrilateral_task_1', '28', 'quadrilateral_result_1')">Проверить</button>
+                        <div class="result" id="quadrilateral_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Окружности -->
+                <div id="circles" class="topic-content">
+                    <h2>Окружности</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Окружность — это множество точек, равноудалённых от центра. Основные элементы:</p>
+                    <ul>
+                        <li><strong>Радиус (r)</strong> — расстояние от центра до точки на окружности.</li>
+                        <li><strong>Диаметр (d)</strong> — отрезок, проходящий через центр, d = 2r.</li>
+                        <li><strong>Длина окружности</strong>: <span class="formula">C = 2πr</span>.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите длину окружности с радиусом 3 см (π ≈ 3.14).
+                        <br>
+                        Решение: C = 2 × 3.14 × 3 ≈ 18.84 см.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите длину окружности с радиусом 5 см (π ≈ 3.14).</p>
+                        <input type="text" class="answer-input" id="circle_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('circle_task_1', '31.4', 'circle_result_1')">Проверить</button>
+                        <div class="result" id="circle_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Площади фигур -->
+                <div id="areas" class="topic-content">
+                    <h2>Площади фигур</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Формулы площадей:</p>
+                    <ul>
+                        <li><strong>Треугольник</strong>: <span class="formula">S = (a × h) / 2</span>.</li>
+                        <li><strong>Прямоугольник</strong>: <span class="formula">S = a × b</span>.</li>
+                        <li><strong>Круг</strong>: <span class="formula">S = πr²</span>.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите площадь треугольника с основанием 6 см и высотой 4 см.
+                        <br>
+                        Решение: S = (6 × 4) / 2 = 12 см².
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите площадь круга с радиусом 4 см (π ≈ 3.14).</p>
+                        <input type="text" class="answer-input" id="area_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('area_task_1', '50.24', 'area_result_1')">Проверить</button>
+                        <div class="result" id="area_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Объёмы тел -->
+                <div id="volumes" class="topic-content">
+                    <h2>Объёмы тел</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Формулы объёмов:</p>
+                    <ul>
+                        <li><strong>Прямоугольный параллелепипед</strong>: <span class="formula">V = a × b × c</span>.</li>
+                        <li><strong>Куб</strong>: <span class="formula">V = a³</span>.</li>
+                        <li><strong>Цилиндр</strong>: <span class="formula">V = πr²h</span>.</li>
+                    </ul>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите объём куба с ребром 3 см.
+                        <br>
+                        Решение: V = 3³ = 27 см³.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите объём цилиндра с радиусом основания 2 см и высотой 5 см (π ≈ 3.14).</p>
+                        <input type="text" class="answer-input" id="volume_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('volume_task_1', '62.8', 'volume_result_1')">Проверить</button>
+                        <div class="result" id="volume_result_1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: dan.nebor@mail.ru</p>
+                    <p>Телефон: +7 (916) 409-94-12</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Полезные ссылки</h3>
+                    <ul>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Права</a></li>
+                        <li><a href="#">Соцсети</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <div class="social-icons">
+                        <a href="https://vk.com" target="_blank"><img src="vk-icon.png" alt="ВКонтакте"></a>
+                        <a href="https://telegram.org" target="_blank"><img src="telegram-icon.png" alt="Telegram"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 HQP. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function showTopic(topicId) {
+            const allTopics = document.querySelectorAll('.topic-content');
+            allTopics.forEach(topic => {
+                topic.style.display = 'none';
+            });
+
+            const selectedTopic = document.getElementById(topicId);
+            if (selectedTopic) {
+                selectedTopic.style.display = 'block';
+            }
+        }
+
+        function checkAnswer(inputId, correctAnswer, resultId) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultElement = document.getElementById(resultId);
+            const inputElement = document.getElementById(inputId);
+
+            inputElement.classList.remove('correct', 'incorrect');
+
+            if (userAnswer === correctAnswer) {
+                resultElement.textContent = "Правильно!";
+                resultElement.style.color = "green";
+                inputElement.classList.add('correct');
+            } else {
+                resultElement.textContent = `Неправильно. Правильный ответ: ${correctAnswer}`;
+                resultElement.style.color = "red";
+                inputElement.classList.add('incorrect');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const topicId = urlParams.get('topic');
+
+            if (topicId) {
+                showTopic(topicId);
+
+                const allRadioItems = document.querySelectorAll('.radio-item');
+                allRadioItems.forEach(item => {
+                    item.style.background = 'rgba(255, 255, 255, 0.8)';
+                    item.querySelector('span').style.color = '#333';
+                });
+
+                const selectedRadioItem = document.querySelector(`.radio-item[onclick="showTopic('${topicId}')"]`);
+                if (selectedRadioItem) {
+                    selectedRadioItem.style.background = '#382f1c';
+                    selectedRadioItem.querySelector('span').style.color = '#fff';
+                }
+            }
+        });
+    </script>
+</body>
+
+
+    <script>
+        function showTopic(topicId) {
+            const allTopics = document.querySelectorAll('.topic-content');
+            allTopics.forEach(topic => {
+                topic.style.display = 'none';
+            });
+
+            const selectedTopic = document.getElementById(topicId);
+            if (selectedTopic) {
+                selectedTopic.style.display = 'block';
+            }
+        }
+
+        function checkAnswer(inputId, correctAnswer, resultId) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultElement = document.getElementById(resultId);
+            const inputElement = document.getElementById(inputId);
+
+            inputElement.classList.remove('correct', 'incorrect');
+
+            if (userAnswer === correctAnswer) {
+                resultElement.textContent = "Правильно!";
+                resultElement.style.color = "green";
+                inputElement.classList.add('correct');
+            } else {
+                resultElement.textContent = `Неправильно. Правильный ответ: ${correctAnswer}`;
+                resultElement.style.color = "red";
+                inputElement.classList.add('incorrect');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const topicId = urlParams.get('topic');
+
+            if (topicId) {
+                showTopic(topicId);
+
+                const allRadioItems = document.querySelectorAll('.radio-item');
+                allRadioItems.forEach(item => {
+                    item.style.background = 'rgba(255, 255, 255, 0.8)';
+                    item.querySelector('span').style.color = '#333';
+                });
+
+                const selectedRadioItem = document.querySelector(`.radio-item[onclick="showTopic('${topicId}')"]`);
+                if (selectedRadioItem) {
+                    selectedRadioItem.style.background = '#382f1c';
+                    selectedRadioItem.querySelector('span').style.color = '#fff';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

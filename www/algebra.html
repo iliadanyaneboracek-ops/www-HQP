@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подготовка по алгебре</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+            background-color: rgb(150, 150, 60);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: rgb(150, 150, 60);
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: rgb(150, 150, 60);
+        }
+
+        #header {
+            width: 100%;
+            height: 120px;
+            background: #382f1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        #HQP_logo {
+            position: absolute;
+            left: 20px;
+            width: 60px;
+            height: auto;
+            transition: transform 0.3s;
+        }
+
+        #HQP_logo:hover {
+            transform: scale(1.05);
+        }
+
+        #algebra_main_name {
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            margin-top: 120px;
+            background-color: transparent;
+        }
+
+        .content-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-description {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #382f1c;
+        }
+
+        .theme-description h2 {
+            color: #382f1c;
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .theme-description p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .theme-description ul {
+            margin: 10px 0 10px 20px;
+            padding: 0;
+        }
+
+        .theme-description ul li {
+            margin-bottom: 5px;
+            color: #382f1c;
+        }
+
+        .subject-radio-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 40px auto;
+            padding: 0 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #382f1c;
+        }
+
+        .radio-item:hover {
+            background: #382f1c;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .radio-item span {
+            font-size: 15px;
+            color: #333;
+            user-select: none;
+        }
+
+        .radio-item:hover span {
+            color: #fff;
+        }
+
+        h2 {
+            color: #382f1c;
+            font-size: 22px;
+            margin-top: 30px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #382f1c;
+            text-align: center;
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.15em;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 6px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 5px 0;
+            border-left: 3px solid #382f1c;
+        }
+
+        .example {
+            background: rgba(255, 255, 255, 0.8);
+            border-left: 4px solid #382f1c;
+            padding: 12px 18px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #382f1c;
+            border-radius: 0 4px 4px 0;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+            padding: 0;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+            color: #382f1c;
+        }
+
+        a {
+            color: #382f1c;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #382f1c;
+            text-decoration: underline;
+        }
+
+        pre {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin: 15px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        strong {
+            color: #382f1c;
+            font-weight: 600;
+        }
+
+        .topic-content {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            border: 1px solid #382f1c;
+        }
+
+        .task {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            border-left: 3px solid #382f1c;
+        }
+
+        .answer-input {
+            margin-top: 10px;
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .answer-input.correct {
+            background-color: rgba(0, 255, 0, 0.2);
+            border-color: green;
+        }
+
+        .answer-input.incorrect {
+            background-color: rgba(255, 0, 0, 0.2);
+            border-color: red;
+        }
+
+        .check-button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #382f1c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .check-button:hover {
+            background: rgba(56, 47, 28, 0.8);
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #footer {
+            background-color: #382f1c;
+            color: white;
+            padding: 30px 0;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+            filter: invert(1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div id="header">
+            <img id="HQP_logo" src="photo/HQP_logo.png" title="HQP.com" alt="HQP.com">
+            <div id="algebra_main_name">Алгебра</div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-wrapper">
+                <div class="theme-description">
+                    <h2>Подготовка по алгебре</h2>
+                    <p><strong>Описание:</strong> Алгебра — это раздел математики, изучающий операции и отношения, а также алгебраические структуры. Она включает в себя решение уравнений, работу с многочленами, функции, графики и многое другое.</p>
+                    <p><strong>Применение в жизни:</strong></p>
+                    <ul>
+                        <li>Решение повседневных задач, связанных с расчётами.</li>
+                        <li>Анализ данных и построение графиков.</li>
+                        <li>Моделирование реальных процессов.</li>
+                        <li>Развитие логического мышления.</li>
+                    </ul>
+                </div>
+
+                <div class="subject-radio-container">
+                    <div class="radio-item" onclick="showTopic('linear_equations')">
+                        <span>Линейные уравнения</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('quadratic_equations')">
+                        <span>Квадратные уравнения</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('systems_of_equations')">
+                        <span>Системы уравнений</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('inequalities')">
+                        <span>Неравенства</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('polynomials')">
+                        <span>Многочлены</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('functions')">
+                        <span>Функции и графики</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('logarithms')">
+                        <span>Логарифмы</span>
+                    </div>
+                    <div class="radio-item" onclick="showTopic('exponents')">
+                        <span>Степени и корни</span>
+                    </div>
+                </div>
+
+                <!-- Линейные уравнения -->
+                <div id="linear_equations" class="topic-content">
+                    <h2>Линейные уравнения</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Линейное уравнение — это уравнение вида <span class="formula">ax + b = 0</span>, где <strong>a</strong> и <strong>b</strong> — числа, а <strong>x</strong> — переменная.</p>
+                    <p>Решение линейного уравнения:</p>
+                    <div class="formula">x = -b / a</div>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Решите уравнение: 3x + 6 = 0.
+                        <br>
+                        Решение: x = -6 / 3 = -2.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Решите уравнение: 4x - 8 = 0</p>
+                        <input type="text" class="answer-input" id="linear_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('linear_task_1', '2', 'linear_result_1')">Проверить</button>
+                        <div class="result" id="linear_result_1"></div>
+                    </div>
+
+                    <div class="task">
+                        <p>Решите уравнение: 2x + 10 = 0</p>
+                        <input type="text" class="answer-input" id="linear_task_2" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('linear_task_2', '-5', 'linear_result_2')">Проверить</button>
+                        <div class="result" id="linear_result_2"></div>
+                    </div>
+                </div>
+
+                <!-- Квадратные уравнения -->
+                <div id="quadratic_equations" class="topic-content">
+                    <h2>Квадратные уравнения</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Квадратное уравнение — это уравнение вида <span class="formula">ax² + bx + c = 0</span>, где <strong>a ≠ 0</strong>.</p>
+                    <p>Решение квадратного уравнения:</p>
+                    <div class="formula">x = [-b ± √(b² - 4ac)] / (2a)</div>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Решите уравнение: x² - 5x + 6 = 0.
+                        <br>
+                        Решение: x₁ = 2, x₂ = 3.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Решите уравнение: x² - 4x + 4 = 0</p>
+                        <input type="text" class="answer-input" id="quadratic_task_1" placeholder="Введите ответы через запятую">
+                        <button class="check-button" onclick="checkAnswer('quadratic_task_1', '2', 'quadratic_result_1')">Проверить</button>
+                        <div class="result" id="quadratic_result_1"></div>
+                    </div>
+
+                    <div class="task">
+                        <p>Решите уравнение: x² - 9 = 0</p>
+                        <input type="text" class="answer-input" id="quadratic_task_2" placeholder="Введите ответы через запятую">
+                        <button class="check-button" onclick="checkAnswer('quadratic_task_2', '3, -3', 'quadratic_result_2')">Проверить</button>
+                        <div class="result" id="quadratic_result_2"></div>
+                    </div>
+                </div>
+
+                <!-- Системы уравнений -->
+                <div id="systems_of_equations" class="topic-content">
+                    <h2>Системы уравнений</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Система уравнений — это набор уравнений с несколькими переменными. Решение системы — это значения переменных, которые удовлетворяют всем уравнениям одновременно.</p>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Решите систему уравнений:
+                        <br>
+                        x + y = 5
+                        <br>
+                        x - y = 1
+                        <br>
+                        Решение: x = 3, y = 2.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Решите систему уравнений:</p>
+                        <p>x + y = 10</p>
+                        <p>x - y = 2</p>
+                        <input type="text" class="answer-input" id="system_task_1" placeholder="Введите ответы для x и y через запятую">
+                        <button class="check-button" onclick="checkAnswer('system_task_1', '6, 4', 'system_result_1')">Проверить</button>
+                        <div class="result" id="system_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Неравенства -->
+                <div id="inequalities" class="topic-content">
+                    <h2>Неравенства</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Неравенство — это выражение, содержащее знаки >, <, ≥, ≤. Решение неравенства — это значения переменной, при которых неравенство верно.</p>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Решите неравенство: 2x + 4 > 0.
+                        <br>
+                        Решение: x > -2.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Решите неравенство: 3x - 6 ≤ 0</p>
+                        <input type="text" class="answer-input" id="inequality_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('inequality_task_1', 'x ≤ 2', 'inequality_result_1')">Проверить</button>
+                        <div class="result" id="inequality_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Многочлены -->
+                <div id="polynomials" class="topic-content">
+                    <h2>Многочлены</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Многочлен — это выражение вида <span class="formula">aₙxⁿ + aₙ₋₁xⁿ⁻¹ + ... + a₁x + a₀</span>, где <strong>aₙ, aₙ₋₁, ..., a₀</strong> — коэффициенты.</p>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Упростите многочлен: 3x² + 2x - 5x² + x - 1.
+                        <br>
+                        Решение: -2x² + 3x - 1.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Упростите многочлен: 4x³ - 2x² + x - 3x³ + 5x - 7</p>
+                        <input type="text" class="answer-input" id="polynomial_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('polynomial_task_1', 'x³ - 2x² + 6x - 7', 'polynomial_result_1')">Проверить</button>
+                        <div class="result" id="polynomial_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Функции и графики -->
+                <div id="functions" class="topic-content">
+                    <h2>Функции и графики</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Функция — это зависимость одной переменной (y) от другой (x). График функции — это множество точек (x, y) на координатной плоскости.</p>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Постройте график функции y = 2x + 1.
+                        <br>
+                        Решение: прямая с угловым коэффициентом 2 и точкой пересечения с осью Y в (0, 1).
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите значение функции y = x² - 3x + 2 при x = 2</p>
+                        <input type="text" class="answer-input" id="function_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('function_task_1', '0', 'function_result_1')">Проверить</button>
+                        <div class="result" id="function_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Логарифмы -->
+                <div id="logarithms" class="topic-content">
+                    <h2>Логарифмы</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Логарифм числа <strong>b</strong> по основанию <strong>a</strong> — это показатель степени, в которую нужно возвести <strong>a</strong>, чтобы получить <strong>b</strong>.</p>
+                    <div class="formula">logₐb = c ⇔ aᶜ = b</div>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите log₂8.
+                        <br>
+                        Решение: log₂8 = 3, так как 2³ = 8.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите log₃27</p>
+                        <input type="text" class="answer-input" id="logarithm_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('logarithm_task_1', '3', 'logarithm_result_1')">Проверить</button>
+                        <div class="result" id="logarithm_result_1"></div>
+                    </div>
+                </div>
+
+                <!-- Степени и корни -->
+                <div id="exponents" class="topic-content">
+                    <h2>Степени и корни</h2>
+                    <p><strong>Теоретическая часть:</strong></p>
+                    <p>Степень числа <strong>a</strong> с показателем <strong>n</strong> — это произведение <strong>n</strong> множителей, каждый из которых равен <strong>a</strong>.</p>
+                    <p>Корень <strong>n</strong>-й степени из числа <strong>a</strong> — это число, <strong>n</strong>-я степень которого равна <strong>a</strong>.</p>
+
+                    <p><strong>Пример:</strong></p>
+                    <div class="example">
+                        Найдите значение выражения: 2³ + √16.
+                        <br>
+                        Решение: 8 + 4 = 12.
+                    </div>
+
+                    <p><strong>Задачи:</strong></p>
+                    <div class="task">
+                        <p>Найдите значение выражения: 3² + ∛27</p>
+                        <input type="text" class="answer-input" id="exponent_task_1" placeholder="Введите ответ">
+                        <button class="check-button" onclick="checkAnswer('exponent_task_1', '12', 'exponent_result_1')">Проверить</button>
+                        <div class="result" id="exponent_result_1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: dan.nebor@mail.ru</p>
+                    <p>Телефон: +7 (916) 409-94-12</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Полезные ссылки</h3>
+                    <ul>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Права</a></li>
+                        <li><a href="#">Соцсети</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <div class="social-icons">
+                        <a href="https://vk.com" target="_blank"><img src="vk-icon.png" alt="ВКонтакте"></a>
+                        <a href="https://telegram.org" target="_blank"><img src="telegram-icon.png" alt="Telegram"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 HQP. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function showTopic(topicId) {
+            const allTopics = document.querySelectorAll('.topic-content');
+            allTopics.forEach(topic => {
+                topic.style.display = 'none';
+            });
+
+            const selectedTopic = document.getElementById(topicId);
+            if (selectedTopic) {
+                selectedTopic.style.display = 'block';
+            }
+
+            // Снимаем выделение со всех пунктов меню
+            const allRadioItems = document.querySelectorAll('.radio-item');
+            allRadioItems.forEach(item => {
+                item.style.background = 'rgba(255, 255, 255, 0.8)';
+                item.querySelector('span').style.color = '#333';
+            });
+
+            // Выделяем активный пункт меню
+            const selectedRadioItem = document.querySelector(`.radio-item[onclick="showTopic('${topicId}')"]`);
+            if (selectedRadioItem) {
+                selectedRadioItem.style.background = '#382f1c';
+                selectedRadioItem.querySelector('span').style.color = '#fff';
+            }
+        }
+
+        function checkAnswer(inputId, correctAnswer, resultId) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultElement = document.getElementById(resultId);
+            const inputElement = document.getElementById(inputId);
+
+            inputElement.classList.remove('correct', 'incorrect');
+
+            if (userAnswer === correctAnswer) {
+                resultElement.textContent = "Правильно!";
+                resultElement.style.color = "green";
+                inputElement.classList.add('correct');
+            } else {
+                resultElement.textContent = `Неправильно. Правильный ответ: ${correctAnswer}`;
+                resultElement.style.color = "red";
+                inputElement.classList.add('incorrect');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const topicId = urlParams.get('topic');
+
+            if (topicId) {
+                showTopic(topicId);
+            }
+        });
+    </script>
+</body>
+</html>

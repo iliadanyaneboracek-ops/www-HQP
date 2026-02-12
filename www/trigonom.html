@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тригонометрия</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+            background-color: rgb(150, 150, 60); /* Основной цвет фона */
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: rgb(150, 150, 60); /* Основной цвет фона */
+        }
+
+        #header {
+            width: 100%;
+            height: 120px;
+            background: #382f1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        #HQP_logo {
+            position: absolute;
+            left: 20px;
+            width: 60px;
+            height: auto;
+            transition: transform 0.3s;
+        }
+
+        #HQP_logo:hover {
+            transform: scale(1.05);
+        }
+
+        #trigonometry_main_name {
+            color: #fff;
+            font-size: 42px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            margin-top: 120px;
+            margin-bottom: 40px;
+            background-color: rgb(150, 150, 60); /* Основной цвет фона */
+        }
+
+        .theme-description {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #382f1c;
+        }
+
+        .theme-description h2 {
+            color: #382f1c;
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .theme-description p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .theme-description ul {
+            margin: 10px 0 10px 20px;
+            padding: 0;
+        }
+
+        .theme-description ul li {
+            margin-bottom: 5px;
+            color: #382f1c;
+        }
+
+        .subject-radio-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #382f1c;
+        }
+
+        .radio-item:hover {
+            background: #382f1c;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .radio-item span {
+            font-size: 15px;
+            color: #333;
+            user-select: none;
+        }
+
+        .radio-item:hover span {
+            color: #fff;
+        }
+
+        h2 {
+            color: #382f1c;
+            font-size: 22px;
+            margin-top: 30px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #382f1c;
+            text-align: center;
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.15em;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 6px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 5px 0;
+            border-left: 3px solid #382f1c;
+        }
+
+        .example {
+            background: rgba(255, 255, 255, 0.8);
+            border-left: 4px solid #382f1c;
+            padding: 12px 18px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #382f1c;
+            border-radius: 0 4px 4px 0;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+            padding: 0;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+            color: #382f1c;
+        }
+
+        a {
+            color: #382f1c;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #382f1c;
+            text-decoration: underline;
+        }
+
+        pre {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin: 15px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        strong {
+            color: #382f1c;
+            font-weight: 600;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .topic-content {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            border: 1px solid #382f1c;
+        }
+
+        .task {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            border-left: 3px solid #382f1c;
+        }
+
+        .answer-input {
+            margin-top: 10px;
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .answer-input.correct {
+            background-color: rgba(0, 255, 0, 0.2);
+            border-color: green;
+        }
+
+        .answer-input.incorrect {
+            background-color: rgba(255, 0, 0, 0.2);
+            border-color: red;
+        }
+
+        .check-button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #382f1c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .check-button:hover {
+            background: rgba(56, 47, 28, 0.8);
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #footer {
+            background-color: #382f1c;
+            color: white;
+            padding: 30px 0;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+            filter: invert(1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <img id="HQP_logo" src="photo/HQP_logo.png" title="HQP.com" alt="HQP.com">
+        <div id="trigonometry_main_name">Тригонометрия</div>
+    </div>
+
+    <div class="main-content">
+        <div class="theme-description">
+            <h2>Тригонометрия</h2>
+            <p><strong>Описание:</strong> Тригонометрия — это раздел математики, изучающий соотношения между углами и сторонами треугольников, а также тригонометрические функции. Она является основой для многих разделов математики и физики.</p>
+            <p><strong>Применение в жизни:</strong></p>
+            <ul>
+                <li>Архитектура и строительство: расчет углов и высот зданий.</li>
+                <li>Навигация: определение координат и маршрутов.</li>
+                <li>Астрономия: измерение расстояний до звезд и планет.</li>
+                <li>Инженерия: проектирование механизмов и машин.</li>
+                <li>Компьютерная графика: создание 3D-моделей и анимаций.</li>
+                <li>Музыка: анализ звуковых волн и создание музыкальных инструментов.</li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <div class="subject-radio-container">
+                <div class="radio-item" onclick="showTopic('trigonometric_functions')">
+                    <span>Тригонометрические функции</span>
+                </div>
+                <div class="radio-item" onclick="showTopic('trigonometric_identities')">
+                    <span>Тригонометрические тождества</span>
+                </div>
+                <div class="radio-item" onclick="showTopic('trigonometric_equations')">
+                    <span>Тригонометрические уравнения</span>
+                </div>
+                <div class="radio-item" onclick="showTopic('law_of_sines_cosines')">
+                    <span>Теоремы синусов и косинусов</span>
+                </div>
+                <div class="radio-item" onclick="showTopic('unit_circle')">
+                    <span>Единичная окружность</span>
+                </div>
+            </div>
+
+            <!-- Тригонометрические функции -->
+            <div id="trigonometric_functions" class="topic-content">
+                <h2>Тригонометрические функции</h2>
+                <p><strong>Теоретическая часть:</strong></p>
+                <p>Основные тригонометрические функции:</p>
+                <ul>
+                    <li><strong>Синус</strong>: <span class="formula">sin(θ) = противолежащий катет / гипотенуза</span>.</li>
+                    <li><strong>Косинус</strong>: <span class="formula">cos(θ) = прилежащий катет / гипотенуза</span>.</li>
+                    <li><strong>Тангенс</strong>: <span class="formula">tan(θ) = противолежащий катет / прилежащий катет</span>.</li>
+                </ul>
+
+                <p><strong>Пример:</strong></p>
+                <div class="example">
+                    В прямоугольном треугольнике с катетами 3 и 4 найдите sin(α), где α — угол напротив катета 3.
+                    <br>
+                    Решение: гипотенуза = 5, sin(α) = 3/5 = 0.6.
+                </div>
+
+                <p><strong>Задачи:</strong></p>
+                <div class="task">
+                    <p>В прямоугольном треугольнике с катетами 6 и 8 найдите cos(α), где α — угол напротив катета 6.</p>
+                    <input type="text" class="answer-input" id="trig_function_task_1" placeholder="Введите ответ">
+                    <button class="check-button" onclick="checkAnswer('trig_function_task_1', '0.8', 'trig_function_result_1')">Проверить</button>
+                    <div class="result" id="trig_function_result_1"></div>
+                </div>
+            </div>
+
+            <!-- Тригонометрические тождества -->
+            <div id="trigonometric_identities" class="topic-content">
+                <h2>Тригонометрические тождества</h2>
+                <p><strong>Теоретическая часть:</strong></p>
+                <p>Основные тригонометрические тождества:</p>
+                <ul>
+                    <li><span class="formula">sin²(θ) + cos²(θ) = 1</span></li>
+                    <li><span class="formula">1 + tan²(θ) = 1 / cos²(θ)</span></li>
+                    <li><span class="formula">1 + cot²(θ) = 1 / sin²(θ)</span></li>
+                </ul>
+
+                <p><strong>Пример:</strong></p>
+                <div class="example">
+                    Найдите cos(θ), если sin(θ) = 0.6.
+                    <br>
+                    Решение: cos(θ) = ±√(1 - 0.6²) = ±0.8.
+                </div>
+
+                <p><strong>Задачи:</strong></p>
+                <div class="task">
+                    <p>Найдите sin(θ), если cos(θ) = 0.3.</p>
+                    <input type="text" class="answer-input" id="trig_identity_task_1" placeholder="Введите ответ">
+                    <button class="check-button" onclick="checkAnswer('trig_identity_task_1', '±0.9539', 'trig_identity_result_1')">Проверить</button>
+                    <div class="result" id="trig_identity_result_1"></div>
+                </div>
+            </div>
+
+            <!-- Тригонометрические уравнения -->
+            <div id="trigonometric_equations" class="topic-content">
+                <h2>Тригонометрические уравнения</h2>
+                <p><strong>Теоретическая часть:</strong></p>
+                <p>Тригонометрические уравнения — это уравнения, содержащие тригонометрические функции.</p>
+                <p>Общий вид решения:</p>
+                <div class="formula">sin(x) = a ⇒ x = arcsin(a) + 2πn или x = π - arcsin(a) + 2πn, n ∈ ℤ</div>
+
+                <p><strong>Пример:</strong></p>
+                <div class="example">
+                    Решите уравнение: sin(x) = 0.5.
+                    <br>
+                    Решение: x = π/6 + 2πn или x = 5π/6 + 2πn, n ∈ ℤ.
+                </div>
+
+                <p><strong>Задачи:</strong></p>
+                <div class="task">
+                    <p>Решите уравнение: cos(x) = √2/2.</p>
+                    <input type="text" class="answer-input" id="trig_equation_task_1" placeholder="Введите ответ">
+                    <button class="check-button" onclick="checkAnswer('trig_equation_task_1', 'π/4 + 2πn, -π/4 + 2πn', 'trig_equation_result_1')">Проверить</button>
+                    <div class="result" id="trig_equation_result_1"></div>
+                </div>
+            </div>
+
+            <!-- Теоремы синусов и косинусов -->
+            <div id="law_of_sines_cosines" class="topic-content">
+                <h2>Теоремы синусов и косинусов</h2>
+                <p><strong>Теоретическая часть:</strong></p>
+                <p>Теорема синусов:</p>
+                <div class="formula">a / sin(A) = b / sin(B) = c / sin(C) = 2R</div>
+                <p>Теорема косинусов:</p>
+                <div class="formula">c² = a² + b² - 2ab cos(C)</div>
+
+                <p><strong>Пример:</strong></p>
+                <div class="example">
+                    В треугольнике ABC: a = 5, b = 7, угол C = 60°. Найдите сторону c.
+                    <br>
+                    Решение: c² = 5² + 7² - 2×5×7×cos(60°) = 25 + 49 - 35 = 39 ⇒ c = √39 ≈ 6.24.
+                </div>
+
+                <p><strong>Задачи:</strong></p>
+                <div class="task">
+                    <p>В треугольнике ABC: a = 3, b = 4, угол C = 90°. Найдите сторону c.</p>
+                    <input type="text" class="answer-input" id="law_task_1" placeholder="Введите ответ">
+                    <button class="check-button" onclick="checkAnswer('law_task_1', '5', 'law_result_1')">Проверить</button>
+                    <div class="result" id="law_result_1"></div>
+                </div>
+            </div>
+
+            <!-- Единичная окружность -->
+            <div id="unit_circle" class="topic-content">
+                <h2>Единичная окружность</h2>
+                <p><strong>Теоретическая часть:</strong></p>
+                <p>Единичная окружность — это окружность с радиусом 1, используемая для определения значений тригонометрических функций.</p>
+                <p>Координаты точки на единичной окружности:</p>
+                <div class="formula">(cos(θ), sin(θ))</div>
+
+                <p><strong>Пример:</strong></p>
+                <div class="example">
+                    Найдите координаты точки на единичной окружности при θ = π/4.
+                    <br>
+                    Решение: (cos(π/4), sin(π/4)) = (√2/2, √2/2).
+                </div>
+
+                <p><strong>Задачи:</strong></p>
+                <div class="task">
+                    <p>Найдите координаты точки на единичной окружности при θ = π/6.</p>
+                    <input type="text" class="answer-input" id="unit_circle_task_1" placeholder="Введите ответ через запятую">
+                    <button class="check-button" onclick="checkAnswer('unit_circle_task_1', '√3/2, 0.5', 'unit_circle_result_1')">Проверить</button>
+                    <div class="result" id="unit_circle_result_1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>Email: dan.nebor@mail.ru</p>
+                <p>Телефон: +7 (916) 409-94-12</p>
+            </div>
+            <div class="footer-section">
+                <h3>Полезные ссылки</h3>
+                <ul>
+                    <li><a href="#">Контакты</a></li>
+                    <li><a href="#">Права</a></li>
+                    <li><a href="#">Соцсети</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Социальные сети</h3>
+                <div class="social-icons">
+                    <a href="https://vk.com" target="_blank"><img src="vk-icon.png" alt="ВКонтакте"></a>
+                    <a href="https://telegram.org" target="_blank"><img src="telegram-icon.png" alt="Telegram"></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 HQP. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showTopic(topicId) {
+            const allTopics = document.querySelectorAll('.topic-content');
+            allTopics.forEach(topic => {
+                topic.style.display = 'none';
+            });
+
+            const selectedTopic = document.getElementById(topicId);
+            if (selectedTopic) {
+                selectedTopic.style.display = 'block';
+            }
+        }
+
+        function checkAnswer(inputId, correctAnswer, resultId) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultElement = document.getElementById(resultId);
+            const inputElement = document.getElementById(inputId);
+
+            inputElement.classList.remove('correct', 'incorrect');
+
+            if (userAnswer === correctAnswer) {
+                resultElement.textContent = "Правильно!";
+                resultElement.style.color = "green";
+                inputElement.classList.add('correct');
+            } else {
+                resultElement.textContent = `Неправильно. Правильный ответ: ${correctAnswer}`;
+                resultElement.style.color = "red";
+                inputElement.classList.add('incorrect');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const topicId = urlParams.get('topic');
+
+            if (topicId) {
+                showTopic(topicId);
+
+                const allRadioItems = document.querySelectorAll('.radio-item');
+                allRadioItems.forEach(item => {
+                    item.style.background = 'rgba(255, 255, 255, 0.8)';
+                    item.querySelector('span').style.color = '#333';
+                });
+
+                const selectedRadioItem = document.querySelector(`.radio-item[onclick="showTopic('${topicId}')"]`);
+                if (selectedRadioItem) {
+                    selectedRadioItem.style.background = '#382f1c';
+                    selectedRadioItem.querySelector('span').style.color = '#fff';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
